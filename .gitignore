@@ -1,0 +1,60 @@
+# Node modules
+node_modules/
+frontend/node_modules/
+backend/node_modules/
+
+# Environment files
+.env
+frontend/.env
+backend/.env
+
+# Build output
+dist/
+build/
+frontend/dist/
+frontend/build/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+logs/
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor and IDE files
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.vcxproj*
+
+# Temporary files
+*.tmp
+*.temp
+*.swp
+*.lock
+*.temp.docs
+.tmp_docx/
+.temp_docs/
+
+# Generated storybook and test coverage
+coverage/
+reports/
+
+# Optional npm cache
+.npm/
+
+# Vite cache
+node_modules/.vite/
+
+# Package lock files if using yarn or pnpm (keep only the one relevant to your workflow)
+# package-lock.json
+# yarn.lock
+# pnpm-lock.yaml
