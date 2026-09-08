@@ -12,7 +12,7 @@ export const createTrip = async (req, res) => {
   const vehicle = await Vehicle.findOne({ _id: vehicleId, userId: req.user.id });
   if (!vehicle) return res.status(404).json({ message: "Vehicle not found" });
 
-  const calc = optimizeTrip({ start, destination, fuelEfficiencyKmPerLiter: vehicle.fuelEfficiencyKmPerLiter, crisisMode: !!crisisMode });
+  const calc = await optimizeTrip({ start, destination, fuelEfficiencyKmPerLiter: vehicle.fuelEfficiencyKmPerLiter, crisisMode: !!crisisMode });
 
   const trip = await Trip.create({
     userId: req.user.id,

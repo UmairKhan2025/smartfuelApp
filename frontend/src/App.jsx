@@ -9,11 +9,12 @@ import VehiclesPage from "./pages/VehiclesPage";
 import FuelRecordsPage from "./pages/FuelRecordsPage";
 import TripsPage from "./pages/TripsPage";
 import BudgetsPage from "./pages/BudgetsPage";
+import AdminPage from "./pages/AdminPage";
 import "./styles/app.css";
 
 const App = () => (
   <AuthProvider>
-    <BrowserRouter>
+    <BrowserRouter future={{ v7_relativeSplatPath: true }}>
       <Navbar />
       <main className="container">
         <Routes>
@@ -24,8 +25,16 @@ const App = () => (
           <Route path="/fuel" element={<ProtectedRoute><FuelRecordsPage /></ProtectedRoute>} />
           <Route path="/trips" element={<ProtectedRoute><TripsPage /></ProtectedRoute>} />
           <Route path="/budgets" element={<ProtectedRoute><BudgetsPage /></ProtectedRoute>} />
+          <Route path="/admin" element={<ProtectedRoute><AdminPage /></ProtectedRoute>} />
         </Routes>
       </main>
+
+      <footer className="site-footer">
+        <div className="footer-inner">
+          <span>© 2026 Smart Fuel Optimization System</span>
+          <span>Efficient routes • Smart budgeting • Cleaner fuel decisions</span>
+        </div>
+      </footer>
     </BrowserRouter>
   </AuthProvider>
 );

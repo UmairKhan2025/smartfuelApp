@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>3. Sequence Diagrams</title>
+    <script type="module">
+      import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+      mermaid.initialize({ startOnLoad: true, theme: 'default' });
+    </script>
+    <style>
+      body { font-family: Arial, sans-serif; margin: 24px; line-height: 1.5; }
+      .card { border: 1px solid #ddd; border-radius: 10px; padding: 16px; margin-bottom: 20px; }
+      h1, h2 { color: #14532d; }
+    </style>
+  </head>
+  <body>
+    <h1>3. Sequence Diagrams</h1>
+    <div class="card">
+      <h2>Authentication Flow</h2>
+      <pre class="mermaid">
+sequenceDiagram
+    actor User
+    participant LoginPage
+    participant AuthContext
+    participant ApiClient
+    participant AuthController
+    participant DB
+
+    User->>LoginPage: Enter credentials
+    LoginPage->>AuthContext: login(email, password)
+    AuthContext->>ApiClient: POST /api/auth/login
+    ApiClient->>AuthController: login()
+    AuthController->>DB: validate user
+    DB-->>AuthController: user data
+    AuthController-->>ApiClient: token + user
+    ApiClient-->>AuthContext: response
+    AuthContext-->>LoginPage: store token
+      </pre>
+    </div>
+    <div class="card">
+      <h2>Trip Optimization Flow</h2>
+      <pre class="mermaid">
+sequenceDiagram
+    actor User
+    participant TripsPage
+    participant ApiClient
+    participant TripController
+    participant TripService
+    participant DB
+
+    User->>TripsPage: Enter trip details
+    TripsPage->>ApiClient: POST /api/trips
+    ApiClient->>TripController: createTrip()
+    TripController->>TripService: optimizeTrip()
+    TripService-->>TripController: distance, fuel, route
+    TripController->>DB: save trip
+    DB-->>TripController: saved trip
+    TripController-->>ApiClient: response
+    ApiClient-->>TripsPage: show optimized result
+      </pre>
+    </div>
+  </body>
+</html>

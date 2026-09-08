@@ -9,6 +9,7 @@ import fuelRoutes from "./routes/fuelRoutes.js";
 import tripRoutes from "./routes/tripRoutes.js";
 import budgetRoutes from "./routes/budgetRoutes.js";
 import dashboardRoutes from "./routes/dashboardRoutes.js";
+import adminRoutes from "./routes/adminRoutes.js";
 import { notFound, errorHandler } from "./middleware/errors.js";
 
 const app = express();
@@ -24,6 +25,7 @@ app.use("/api/fuel-records", fuelRoutes);
 app.use("/api/trips", tripRoutes);
 app.use("/api/budgets", budgetRoutes);
 app.use("/api/dashboard", dashboardRoutes);
+app.use("/api/admin", adminRoutes);
 
 app.use(notFound);
 app.use(errorHandler);

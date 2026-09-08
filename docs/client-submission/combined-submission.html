@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Fuel Optimization System - Client Submission</title>
+    <script type="module">
+      import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+      mermaid.initialize({ startOnLoad: true, theme: 'default', securityLevel: 'loose' });
+    </script>
+    <style>
+      :root {
+        --green: #14532d;
+        --border: #d7dce2;
+      }
+      body {
+        font-family: Arial, Helvetica, sans-serif;
+        margin: 0;
+        padding: 24px;
+        color: #1f2937;
+        background: #ffffff;
+      }
+      .page {
+        page-break-after: always;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 24px 28px;
+        margin-bottom: 24px;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+      }
+      .page:last-child { page-break-after: auto; }
+      h1, h2, h3 { color: var(--green); margin-top: 0; }
+      .subtitle { color: #4b5563; font-size: 15px; margin-bottom: 20px; }
+      .section { margin-bottom: 18px; }
+      .box {
+        background: #f8fafc;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        padding: 12px;
+        margin-top: 10px;
+      }
+      pre.mermaid {
+        background: white;
+        padding: 8px;
+        overflow: auto;
+      }
+      @page {
+        size: A4;
+        margin: 12mm;
+      }
+      @media print {
+        body { padding: 0; }
+        .page { box-shadow: none; border: none; margin: 0 0 12mm 0; padding: 0; }
+        a { color: inherit; text-decoration: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <h1>Smart Fuel Optimization & Resource Management System</h1>
+      <p class="subtitle">Design Document - Client Submission</p>
+      <div class="section">
+        <h2>1. Introduction of Design Document</h2>
+        <p>This design document presents the structure of the Smart Fuel Optimization & Resource Management System. It covers the major modules, entity relationships, workflows, architecture, interfaces, and test scenarios required to meet the system requirements.</p>
+        <div class="box">
+          <h3>System Overview</h3>
+          <pre class="mermaid">
+flowchart TD
+    A[User] --> B[Authentication]
+    A --> C[Vehicle Management]
+    A --> D[Fuel Records]
+    A --> E[Trip Planning]
+    A --> F[Budgets & Dashboard]
+    B --> G[REST API]
+    C --> G
+    D --> G
+    E --> G
+    F --> G
+    G --> H[(MongoDB)]
+          </pre>
+        </div>
+      </div>
+    </div>
+
+    <div class="page">
+      <h2>2. Entity Relationship Diagram (ERD)</h2>
+      <div class="box">
+        <pre class="mermaid">
+erDiagram
+    USER ||--o{ VEHICLE : owns
+    USER ||--o{ FUEL_RECORD : logs
+    USER ||--o{ TRIP : plans
+    USER ||--o{ BUDGET : sets
+    VEHICLE ||--o{ FUEL_RECORD : linked_to
+    VEHICLE ||--o{ TRIP : used_in
+
+    USER {
+        string _id PK
+        string name
+        string email
+        string password
+        string role
+    }
+
+    VEHICLE {
+        string _id PK
+        string userId FK
+        string name
+        string type
+        number fuelEfficiencyKmPerLiter
+        number tankCapacityLiters
+    }
+
+    FUEL_RECORD {
+        string _id PK
+        string userId FK
+        string vehicleId FK
+        date date
+        number quantityLiters
+        number cost
+    }
+
+    TRIP {
+        string _id PK
+        string userId FK
+        string vehicleId FK
+        string start
+        string destination
+        number distanceKm
+        number estimatedFuelLiters
+        number estimatedTravelTimeMinutes
+        boolean optimized
+        string crisisRecommendation
+    }
+
+    BUDGET {
+        string _id PK
+        string userId FK
+        string month
+        number amount
+    }
+        </pre>
+      </div>
+    </div>
+
+    <div class="page">
+      <h2>3. Sequence Diagrams</h2>
+      <div class="box">
+        <h3>Authentication Flow</h3>
+        <pre class="mermaid">
+sequenceDiagram
+    actor User
+    participant LoginPage
+    participant AuthContext
+    participant ApiClient
+    participant AuthController
+    participant DB
+
+    User->>LoginPage: Enter credentials
+    LoginPage->>AuthContext: login(email, password)
+    AuthContext->>ApiClient: POST /api/auth/login
+    ApiClient->>AuthController: login()
+    AuthController->>DB: validate user
+    DB-->>AuthController: user data
+    AuthController-->>ApiClient: token + user
+    ApiClient-->>AuthContext: response
+    AuthContext-->>LoginPage: store token
+        </pre>
+      </div>
+      <div class="box">
+        <h3>Trip Optimization Flow</h3>
+        <pre class="mermaid">
+sequenceDiagram
+    actor User
+    participant TripsPage
+    participant ApiClient
+    participant TripController
+    participant TripService
+    participant DB
+
+    User->>TripsPage: Enter trip details
+    TripsPage->>ApiClient: POST /api/trips
+    ApiClient->>TripController: createTrip()
+    TripController->>TripService: optimizeTrip()
+    TripService-->>TripController: distance, fuel, route
+    TripController->>DB: save trip
+    DB-->>TripController: saved trip
+    TripController-->>ApiClient: response
+    ApiClient-->>TripsPage: show optimized result
+        </pre>
+      </div>
+    </div>
+
+    <div class="page">
+      <h2>4. Architecture Design Diagram</h2>
+      <div class="box">
+        <pre class="mermaid">
+flowchart LR
+    Browser[Web Browser]
+    React[React Frontend]
+    API[Express REST API]
+    Auth[Auth Middleware]
+    Controller[Controllers]
+    Service[Trip Optimization Service]
+    Model[Mongoose Models]
+    DB[(MongoDB)]
+
+    Browser --> React
+    React --> API
+    API --> Auth
+    Auth --> Controller
+    Controller --> Service
+    Controller --> Model
+    Service --> Model
+    Model --> DB
+        </pre>
+      </div>
+    </div>
+
+    <div class="page">
+      <h2>5. Class Diagram</h2>
+      <div class="box">
+        <pre class="mermaid">
+classDiagram
+    class User {
+        +String id
+        +String name
+        +String email
+        +String password
+        +String role
+    }
+    class Vehicle {
+        +String id
+        +String userId
+        +String name
+        +String type
+        +Number fuelEfficiencyKmPerLiter
+        +Number tankCapacityLiters
+    }
+    class FuelRecord {
+        +String id
+        +String userId
+        +String vehicleId
+        +Date date
+        +Number quantityLiters
+        +Number cost
+    }
+    class Trip {
+        +String id
+        +String userId
+        +String vehicleId
+        +String start
+        +String destination
+        +Number distanceKm
+        +Number estimatedFuelLiters
+        +Number estimatedTravelTimeMinutes
+        +Boolean optimized
+        +String crisisRecommendation
+    }
+    class Budget {
+        +String id
+        +String userId
+        +String month
+        +Number amount
+    }
+
+    User "1" --> "0..*" Vehicle : owns
+    User "1" --> "0..*" FuelRecord : logs
+    User "1" --> "0..*" Trip : plans
+    User "1" --> "0..*" Budget : sets
+        </pre>
+      </div>
+    </div>
+
+    <div class="page">
+      <h2>6. Database Design</h2>
+      <div class="box">
+        <pre class="mermaid">
+flowchart TD
+    Users[users]
+    Vehicles[vehicles]
+    FuelRecords[fuel_records]
+    Trips[trips]
+    Budgets[budgets]
+
+    Users --> Vehicles
+    Users --> FuelRecords
+    Users --> Trips
+    Users --> Budgets
+    Vehicles --> FuelRecords
+    Vehicles --> Trips
+        </pre>
+      </div>
+    </div>
+
+    <div class="page">
+      <h2>7. Interface Design</h2>
+      <div class="box">
+        <pre class="mermaid">
+flowchart TD
+    A[Login / Register]
+    B[Dashboard]
+    C[Vehicles Page]
+    D[Fuel Records Page]
+    E[Trips Page]
+    F[Budgets Page]
+
+    A --> B
+    B --> C
+    B --> D
+    B --> E
+    B --> F
+        </pre>
+      </div>
+    </div>
+
+    <div class="page">
+      <h2>8. Test Cases</h2>
+      <div class="box">
+        <pre class="mermaid">
+flowchart TD
+    TC1[TC1: Register/Login]
+    TC2[TC2: Add Vehicle]
+    TC3[TC3: Add Fuel Record]
+    TC4[TC4: Plan Trip with Crisis Mode]
+    TC5[TC5: Set Monthly Budget]
+    TC6[TC6: View Dashboard and Alerts]
+    TC7[TC7: Validate CRUD and Error Handling]
+
+    TC1 --> TC2 --> TC3 --> TC4 --> TC5 --> TC6 --> TC7
+        </pre>
+      </div>
+    </div>
+  </body>
+</html>

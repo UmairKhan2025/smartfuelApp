@@ -19,20 +19,27 @@ Full-stack implementation from `Spring 2026_CS619_13305.docx`.
 
 ## Run
 
+Prerequisites: Node.js 18 or newer and either a local MongoDB service or an internet connection for the development in-memory MongoDB fallback.
+
 ### Backend
-1. `cd backend`
-2. `cp .env.example .env` (or create manually)
-3. `npm install`
-4. `npm run dev`
+1. Open a terminal in the project folder and run `cd backend`.
+2. Create `.env` from `.env.example` (in PowerShell: `Copy-Item .env.example .env`).
+3. Run `npm.cmd install` on Windows, or `npm install` in a shell where npm scripts are enabled.
+4. Start the server with `npm.cmd run dev` on Windows, or `npm run dev`.
 
 ### Frontend
-1. `cd frontend`
-2. `cp .env.example .env`
-3. `npm install`
-4. `npm run dev`
+1. Open a second terminal in the project folder and run `cd frontend`.
+2. Create `.env` from `.env.example` (in PowerShell: `Copy-Item .env.example .env`).
+3. Run `npm.cmd install` on Windows, or `npm install` in a shell where npm scripts are enabled.
+4. Start the app with `npm.cmd run dev` on Windows, or `npm run dev`.
 
 Frontend: `http://localhost:5173`
 Backend: `http://localhost:5000`
+
+Keep both terminals running. Visit the frontend URL in Chrome. If port 5000 is already in use, do not start a second backend; check `http://localhost:5000/api/health` first.
+
+### Browser Tests
+From `frontend`, run `npm.cmd install` and then `npx playwright install chromium` once. Run the tests with `npm.cmd run test:e2e`.
 
 ## API Routes
 - `POST /api/auth/register`

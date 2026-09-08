@@ -1,5 +1,7 @@
 import jwt from "jsonwebtoken";
 
-export const signToken = (payload) => jwt.sign(payload, process.env.JWT_SECRET, { expiresIn: "7d" });
+const JWT_SECRET = process.env.JWT_SECRET || "smartfuel_secret_change_me";
 
-export const verifyToken = (token) => jwt.verify(token, process.env.JWT_SECRET);
+export const signToken = (payload) => jwt.sign(payload, JWT_SECRET, { expiresIn: "7d" });
+
+export const verifyToken = (token) => jwt.verify(token, JWT_SECRET);

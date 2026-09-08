@@ -18,11 +18,17 @@ const BudgetsPage = () => {
 
   return (
     <section className="grid">
-      <form className="card" onSubmit={submit}>
+      <form className="card form-card" onSubmit={submit}>
         <h3>Set Monthly Budget</h3>
-        <input placeholder="YYYY-MM" value={month} onChange={(e) => setMonth(e.target.value)} />
-        <input placeholder="Amount" value={amount} onChange={(e) => setAmount(e.target.value)} />
-        <button>Save</button>
+
+        <div className="form-grid">
+          <input placeholder="YYYY-MM" value={month} onChange={(e) => setMonth(e.target.value)} />
+
+          <div className="form-split budget-row">
+            <input placeholder="Amount" value={amount} onChange={(e) => setAmount(e.target.value)} />
+            <button type="submit" className="action-btn">Save</button>
+          </div>
+        </div>
       </form>
       <article className="card full">
         <h3>Budget Records</h3>

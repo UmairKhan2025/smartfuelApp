@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>2. Entity Relationship Diagram (ERD)</title>
+    <script type="module">
+      import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+      mermaid.initialize({ startOnLoad: true, theme: 'default' });
+    </script>
+    <style>
+      body { font-family: Arial, sans-serif; margin: 24px; line-height: 1.5; }
+      .card { border: 1px solid #ddd; border-radius: 10px; padding: 16px; margin-bottom: 20px; }
+      h1, h2 { color: #14532d; }
+    </style>
+  </head>
+  <body>
+    <h1>2. Entity Relationship Diagram (ERD)</h1>
+    <div class="card">
+      <pre class="mermaid">
+erDiagram
+    USER ||--o{ VEHICLE : owns
+    USER ||--o{ FUEL_RECORD : logs
+    USER ||--o{ TRIP : plans
+    USER ||--o{ BUDGET : sets
+    VEHICLE ||--o{ FUEL_RECORD : linked_to
+    VEHICLE ||--o{ TRIP : used_in
+
+    USER {
+        string _id PK
+        string name
+        string email
+        string password
+        string role
+    }
+
+    VEHICLE {
+        string _id PK
+        string userId FK
+        string name
+        string type
+        number fuelEfficiencyKmPerLiter
+        number tankCapacityLiters
+    }
+
+    FUEL_RECORD {
+        string _id PK
+        string userId FK
+        string vehicleId FK
+        date date
+        number quantityLiters
+        number cost
+    }
+
+    TRIP {
+        string _id PK
+        string userId FK
+        string vehicleId FK
+        string start
+        string destination
+        number distanceKm
+        number estimatedFuelLiters
+        number estimatedTravelTimeMinutes
+        boolean optimized
+        string crisisRecommendation
+    }
+
+    BUDGET {
+        string _id PK
+        string userId FK
+        string month
+        number amount
+    }
+      </pre>
+    </div>
+  </body>
+</html>

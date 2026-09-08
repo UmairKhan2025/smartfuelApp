@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>7. Interface Design</title>
+    <script type="module">
+      import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+      mermaid.initialize({ startOnLoad: true, theme: 'default' });
+    </script>
+    <style>
+      body { font-family: Arial, sans-serif; margin: 24px; line-height: 1.5; }
+      .card { border: 1px solid #ddd; border-radius: 10px; padding: 16px; margin-bottom: 20px; }
+      h1, h2 { color: #14532d; }
+    </style>
+  </head>
+  <body>
+    <h1>7. Interface Design</h1>
+    <div class="card">
+      <pre class="mermaid">
+flowchart TD
+    A[Login / Register]
+    B[Dashboard]
+    C[Vehicles Page]
+    D[Fuel Records Page]
+    E[Trips Page]
+    F[Budgets Page]
+
+    A --> B
+    B --> C
+    B --> D
+    B --> E
+    B --> F
+      </pre>
+    </div>
+  </body>
+</html>
